@@ -6,6 +6,7 @@
 // Env: GEMINI_API_KEY (required), GEMINI_MODEL (default: gemini-3.6-flash)
 
 import { readFile } from "node:fs/promises";
+import { writeSync } from "node:fs";
 import { extname } from "node:path";
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
@@ -33,8 +34,11 @@ const PROMPTS = {
     "Output only the cleaned Latvian transcript, nothing else.",
 };
 
+// writeSync, not console.error: stderr is a pipe when Hammerspoon runs us, and writes to a pipe
+// are async — process.exit() throws away anything still buffered, so the caller gets an empty
+// stderr and no idea what went wrong. Newlines are collapsed because only line one is notified.
 function die(msg) {
-  console.error(msg);
+  writeSync(2, String(msg).replace(/\s+/g, " ").trim() + "\n");
   process.exit(1);
 }
 
