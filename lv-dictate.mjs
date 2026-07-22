@@ -38,7 +38,11 @@ function die(msg) {
   process.exit(1);
 }
 
-if (!KEY) die("GEMINI_API_KEY is not set");
+if (!KEY)
+  die(
+    'GEMINI_API_KEY is not set — add  export GEMINI_API_KEY="..."  to ~/.zshenv ' +
+      "(create a key at https://aistudio.google.com/apikey), then reload Hammerspoon config.",
+  );
 const file = process.argv[2];
 if (!file) die("usage: lv-dictate.mjs <audio-file> [translate|clean]");
 const mode = process.argv[3] || "translate";
